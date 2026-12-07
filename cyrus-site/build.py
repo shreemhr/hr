@@ -21,7 +21,7 @@ MAP = ("https://www.google.com/maps?sll=36.114981,-95.892804&q=3332+South+79th+E
        "Tulsa,+OK,+74145,+United+States&z=15&output=embed")
 
 NAV = [("Home", "index.html#home-section"), ("Restaurant", "index.html#restaurant-section"),
-       ("Menu", "index.html#menu-section"), ("Drinks", "index.html#drinks-section"),
+       ("Menu", "index.html#menu-section"), ("Drinks", "drinks.html"),
        ("Reservations", "index.html#reservations-section"), ("Gallery", "gallery.html"),
        ("Contact Us", "contact.html")]
 
@@ -53,6 +53,15 @@ GALLERY = [  # file, alt, category, w, h
     ("short-rib", "Plate topped with crispy fried onions", "food", 750, 500),
     ("dining-windows", "Main dining room with stone columns and windows", "interiors", 500, 333),
     ("heirloom-small", "Heirloom tomato salad on an oval plate", "food", 500, 333),
+    ("dining-mural", "Dining room with vintage Route 66 gas station mural", "interiors", 750, 500),
+    ("pork-chop", "Cheshire pork chop with mustard cream and fingerling potatoes", "food", 750, 500),
+    ("bar-marble", "Bar with black marble counter and leather stools", "interiors", 750, 500),
+    ("ribeye", "Grilled ribeye with rosemary and roasted garlic", "food", 750, 1125),
+    ("lounge-fireplace", "Lounge seating by the stone fireplace", "interiors", 750, 500),
+    ("shrimp-top", "Chilled shrimp cocktail with lemon and chives", "food", 500, 333),
+    ("private-mural", "Long private dining table beside the mural wall", "interiors", 500, 333),
+    ("rock-shrimp", "Crispy rock shrimp with cherry pepper aioli", "food", 750, 500),
+    ("meat-cheese-board", "Meat and cheese board with olives and pickles", "food", 500, 333),
 ]
 
 IC = {  # inline icons
