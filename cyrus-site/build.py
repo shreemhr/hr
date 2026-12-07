@@ -10,8 +10,7 @@ PHONE = "(918) 622-4000"
 TEL = "tel:+19186224000"
 PHONE_EXT = "(918) 622-4000 Ext. 7143"
 TEL_EXT = "tel:+19186224000,7143"
-PHONES = (f'<span class="ph-line"><small>Restaurant</small><a href="{TEL_EXT}">{PHONE_EXT}</a></span>'
-          f'<span class="ph-line"><small>Main Line</small><a href="{TEL}">{PHONE}</a></span>')
+PHONES = f'<a href="{TEL_EXT}">{PHONE_EXT}</a>'
 ADDR1 = "3332 South 79th East Avenue"
 ADDR2 = "Tulsa, OK, 74145"
 OPENTABLE = "https://www.opentable.com/rest_profile.aspx?rid=1014172&restref=1014172"
@@ -113,7 +112,7 @@ def footer():
   <div class="wrap foot-grid">
     <div class="foot-brand"><img src="images/logo.webp" alt="Cyrus Steakhouse Tulsa" width="170" height="88" loading="lazy">
       <p>Locally Sourced × Crafted with Love</p></div>
-    <div><h4>Visit</h4><address>Cyrus Steakhouse &amp; Bar<br>{ADDR1}<br>{ADDR2}<br>United States<br><a href="{TEL_EXT}">{PHONE_EXT}</a><br><a href="{TEL}">{PHONE}</a></address>
+    <div><h4>Visit</h4><address>Cyrus Steakhouse &amp; Bar<br>{ADDR1}<br>{ADDR2}<br>United States<br><a href="{TEL_EXT}">{PHONE_EXT}</a></address>
       <a class="text-link" href="{DIRECTIONS}" target="_blank" rel="noopener">Get Directions {IC['arrow']}</a></div>
     <div><h4>Explore</h4><ul class="foot-links"><li><a href="food.html">Food Menu</a></li><li><a href="drinks.html">Drinks Menu</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="{OPENTABLE}" target="_blank" rel="noopener">Reservations</a></li></ul></div>
     <div><h4>Hours</h4><ul class="foot-hours"><li><span>Restaurant</span>5p–10p</li><li><span>Room Service</span>5p–11p</li><li><span>Bar</span>5p–11p</li></ul>
@@ -292,7 +291,7 @@ def home():
       <span class="eyebrow">Powered by OpenTable</span>
       <h2>Make a Reservation</h2><span class="orn"><i></i></span>
       <a class="btn btn-lg" href="{OPENTABLE}" target="_blank" rel="noopener">Find a Table</a>
-      <p>Call <a href="{TEL_EXT}">{PHONE_EXT}</a> (or main line <a href="{TEL}">{PHONE}</a>) from 5p – 10p daily, or book online with OpenTable.</p>
+      <p>Call <a href="{TEL_EXT}">{PHONE_EXT}</a> from 5p – 10p daily, or book online with OpenTable.</p>
       <p class="req">Reservations required for parties of 6 or more.</p>
     </div>
   </div>
@@ -385,7 +384,7 @@ def contact_page():
     </div>
     <div class="form-card reveal">
       <h3>Contact Us</h3>
-      <p>Send us a message and we’ll get back to you as soon as possible. You can also reach us by phone at {PHONE_EXT} (main line {PHONE}). Looking forward to hearing from you.</p>
+      <p>Send us a message and we’ll get back to you as soon as possible. You can also reach us by phone at {PHONE_EXT}. Looking forward to hearing from you.</p>
       <form id="cform" novalidate>
         <fieldset><legend>Name <b>*</b></legend>
           <div class="row2"><div class="field"><input id="fn" name="first" type="text" placeholder=" " autocomplete="given-name" required><label for="fn">First Name</label><em></em></div>
