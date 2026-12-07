@@ -8,6 +8,10 @@ from icons import svg as icon_svg
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PHONE = "(918) 622-4000"
 TEL = "tel:+19186224000"
+PHONE_EXT = "(918) 622-4000 Ext. 7143"
+TEL_EXT = "tel:+19186224000,7143"
+PHONES = (f'<span class="ph-line"><small>Restaurant</small><a href="{TEL_EXT}">{PHONE_EXT}</a></span>'
+          f'<span class="ph-line"><small>Main Line</small><a href="{TEL}">{PHONE}</a></span>')
 ADDR1 = "3332 South 79th East Avenue"
 ADDR2 = "Tulsa, OK, 74145"
 OPENTABLE = "https://www.opentable.com/rest_profile.aspx?rid=1014172&restref=1014172"
@@ -109,7 +113,7 @@ def footer():
   <div class="wrap foot-grid">
     <div class="foot-brand"><img src="images/logo.webp" alt="Cyrus Steakhouse Tulsa" width="170" height="88" loading="lazy">
       <p>Locally Sourced × Crafted with Love</p></div>
-    <div><h4>Visit</h4><address>Cyrus Steakhouse &amp; Bar<br>{ADDR1}<br>{ADDR2}<br>United States<br><a href="{TEL}">918-622-4000</a></address>
+    <div><h4>Visit</h4><address>Cyrus Steakhouse &amp; Bar<br>{ADDR1}<br>{ADDR2}<br>United States<br><a href="{TEL_EXT}">{PHONE_EXT}</a><br><a href="{TEL}">{PHONE}</a></address>
       <a class="text-link" href="{DIRECTIONS}" target="_blank" rel="noopener">Get Directions {IC['arrow']}</a></div>
     <div><h4>Explore</h4><ul class="foot-links"><li><a href="food.html">Food Menu</a></li><li><a href="drinks.html">Drinks Menu</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="{OPENTABLE}" target="_blank" rel="noopener">Reservations</a></li></ul></div>
     <div><h4>Hours</h4><ul class="foot-hours"><li><span>Restaurant</span>5p–10p</li><li><span>Room Service</span>5p–11p</li><li><span>Bar</span>5p–11p</li></ul>
@@ -233,7 +237,7 @@ def home():
     </div>
   </div>
   <div class="wrap info-cards">
-    <div class="info reveal"><span class="ico">{IC['phone']}</span><h4>Phone</h4><a href="{TEL}">{PHONE}</a></div>
+    <div class="info reveal"><span class="ico">{IC['phone']}</span><h4>Phone</h4>{PHONES}</div>
     <div class="info reveal" data-delay="120"><span class="ico">{IC['pin']}</span><h4>Location</h4><p>{ADDR1}, {ADDR2}</p><a class="text-link" href="{DIRECTIONS}" target="_blank" rel="noopener">Directions {IC['arrow']}</a></div>
     <div class="info reveal" data-delay="240"><span class="ico">{IC['clock']}</span><h4>Hours</h4><ul><li><span>Restaurant</span> 5p–10p</li><li><span>Room Service</span> 5p–11p</li><li><span>Bar</span> 5p–11p</li></ul></div>
   </div>
@@ -288,7 +292,7 @@ def home():
       <span class="eyebrow">Powered by OpenTable</span>
       <h2>Make a Reservation</h2><span class="orn"><i></i></span>
       <a class="btn btn-lg" href="{OPENTABLE}" target="_blank" rel="noopener">Find a Table</a>
-      <p>Call <a href="{TEL}">{PHONE}</a> from 5p – 10p daily, or book online with OpenTable.</p>
+      <p>Call <a href="{TEL_EXT}">{PHONE_EXT}</a> (or main line <a href="{TEL}">{PHONE}</a>) from 5p – 10p daily, or book online with OpenTable.</p>
       <p class="req">Reservations required for parties of 6 or more.</p>
     </div>
   </div>
@@ -330,7 +334,7 @@ def menu_pages(kind):
 <div class="chipbar" id="chipbar"><div class="wrap"><div class="chips-scroll">{chips}</div></div></div>
 <main>
 {body}
-<section class="cta-strip"><div class="wrap"><h3>Hungry yet?</h3><a class="btn btn-dark" href="{OPENTABLE}" target="_blank" rel="noopener">Reserve a Table</a><span>or call <a href="{TEL}">{PHONE}</a></span></div></section>
+<section class="cta-strip"><div class="wrap"><h3>Hungry yet?</h3><a class="btn btn-dark" href="{OPENTABLE}" target="_blank" rel="noopener">Reserve a Table</a><span>or call <a href="{TEL_EXT}">{PHONE_EXT}</a></span></div></section>
 </main>
 """ + footer()
 
@@ -366,7 +370,7 @@ def gallery_page():
 # ───────────────────────── CONTACT ─────────────────────────
 def contact_page():
     return head("Contact Us | Cyrus Steakhouse & Bar, Tulsa",
-                "Contact Cyrus Steakhouse & Bar, 3332 South 79th East Avenue, Tulsa, OK 74145. Call (918) 622-4000.",
+                "Contact Cyrus Steakhouse & Bar, 3332 South 79th East Avenue, Tulsa, OK 74145. Call (918) 622-4000 Ext. 7143.",
                 "subpage") + header("Contact Us") + page_hero("Contact Us", "Get in <em>Touch</em>", "lounge",
                 "We’d love to hear from you") + f"""
 <main>
@@ -375,13 +379,13 @@ def contact_page():
     <div class="contact-info">
       <div class="sec-head reveal"><span class="eyebrow">Our Location</span><h2>Come <em>visit</em> us</h2><span class="orn"><i></i></span></div>
       <address class="loc reveal">{ADDR1}<br>{ADDR2}<br>United States</address>
-      <div class="info reveal"><span class="ico">{IC['phone']}</span><h4>Phone</h4><a href="{TEL}">{PHONE}</a></div>
+      <div class="info reveal"><span class="ico">{IC['phone']}</span><h4>Phone</h4>{PHONES}</div>
       <div class="info reveal"><span class="ico">{IC['clock']}</span><h4>Hours</h4><ul><li><span>Restaurant</span> 5p–10p</li><li><span>Room Service</span> 5p–11p</li><li><span>Bar</span> 5p–11p</li></ul></div>
       <a class="btn btn-dark reveal" href="{DIRECTIONS}" target="_blank" rel="noopener">Get Directions {IC['arrow']}</a>
     </div>
     <div class="form-card reveal">
       <h3>Contact Us</h3>
-      <p>Send us a message and we’ll get back to you as soon as possible. You can also reach us by phone at {PHONE}. Looking forward to hearing from you.</p>
+      <p>Send us a message and we’ll get back to you as soon as possible. You can also reach us by phone at {PHONE_EXT} (main line {PHONE}). Looking forward to hearing from you.</p>
       <form id="cform" novalidate>
         <fieldset><legend>Name <b>*</b></legend>
           <div class="row2"><div class="field"><input id="fn" name="first" type="text" placeholder=" " autocomplete="given-name" required><label for="fn">First Name</label><em></em></div>
