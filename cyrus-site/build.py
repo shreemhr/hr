@@ -3,6 +3,7 @@
 import os
 from html import escape
 from menu_data import FOOD, DRINKS, NOTE
+from icons import svg as icon_svg
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PHONE = "(918) 622-4000 Ext. 7143"
@@ -87,7 +88,12 @@ def header(active):
     items = ""
     for label, href in NAV:
         cls = ' class="active"' if label == active else ""
-        items += f'<li><a href="{href}"{cls}>{label}</a></li>'
+        if label == "Menu":
+            items += (f'<li class="has-sub"><a href="{href}"{cls}>{label}<i class="caret"></i></a><ul class="sub">'
+                      f'<li><a href="food.html">{icon_svg("chef")}<span><b>Food Menu</b><small>Firsts · Steaks · Entrées · Sides</small></span></a></li>'
+                      f'<li><a href="drinks.html">{icon_svg("martini")}<span><b>Drinks Menu</b><small>Cocktails · Beer · Wine</small></span></a></li></ul></li>')
+        else:
+            items += f'<li><a href="{href}"{cls}>{label}</a></li>'
     return f"""<header class="nav" id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="index.html#home-section" aria-label="Cyrus Steakhouse &amp; Bar — Home"><img src="images/logo.webp" alt="Cyrus Steakhouse Tulsa" width="120" height="62"></a>
@@ -105,7 +111,7 @@ def footer():
       <p>Locally Sourced × Crafted with Love</p></div>
     <div><h4>Visit</h4><address>Cyrus Steakhouse &amp; Bar<br>{ADDR1}<br>{ADDR2}<br>United States<br><a href="{TEL}">918-622-4000</a></address>
       <a class="text-link" href="{DIRECTIONS}" target="_blank" rel="noopener">Get Directions {IC['arrow']}</a></div>
-    <div><h4>Explore</h4><ul class="foot-links"><li><a href="menu.html">Full Menu</a></li><li><a href="index.html#drinks-section">Drinks</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="{OPENTABLE}" target="_blank" rel="noopener">Reservations</a></li></ul></div>
+    <div><h4>Explore</h4><ul class="foot-links"><li><a href="food.html">Food Menu</a></li><li><a href="drinks.html">Drinks Menu</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact Us</a></li><li><a href="{OPENTABLE}" target="_blank" rel="noopener">Reservations</a></li></ul></div>
     <div><h4>Hours</h4><ul class="foot-hours"><li><span>Restaurant</span>5p–10p</li><li><span>Room Service</span>5p–11p</li><li><span>Bar</span>5p–11p</li></ul>
       <div class="social"><a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{IC['fb']}</a><a href="{TWITTER}" target="_blank" rel="noopener" aria-label="Twitter / X">{IC['x']}</a></div></div>
   </div>
@@ -131,6 +137,12 @@ def items(lst):
 
 def head(title, desc, body=""):
     return HEAD.format(title=title, desc=desc, body=body)
+
+
+def deco(*specs):
+    """specs: (icon, css-position-style)"""
+    return '<div class="deco" aria-hidden="true">' + "".join(
+        f'<span style="{st}">{icon_svg(n, sw=0.6)}</span>' for n, st in specs) + '</div>'
 
 
 def section_head(eyebrow, title, light=False, center=True):
@@ -197,7 +209,7 @@ def home():
     <h1 class="hero-title"><span class="line"><em>unique</em> culinary</span><span class="line">experience</span></h1>
     <p class="hero-tag">Locally Sourced <b>×</b> Crafted with Love</p>
     <p class="hero-copy">Exceptional food and drink, excellent service, all in a casually elegant setting. Your culinary adventure awaits — from an intimate dinner for two to a special celebration for a group.</p>
-    <div class="hero-btns"><a class="btn" href="{OPENTABLE}" target="_blank" rel="noopener">Reserve a Table</a><a class="btn btn-ghost" href="menu.html">View Our Menu</a></div>
+    <div class="hero-btns"><a class="btn" href="{OPENTABLE}" target="_blank" rel="noopener">Reserve a Table</a><a class="btn btn-ghost" href="food.html">View Our Menu</a></div>
   </div>
   <a class="scroll-cue" href="#restaurant-section" aria-label="Scroll down"><span></span></a>
 </section>
@@ -205,6 +217,7 @@ def home():
 
 <!-- RESTAURANT -->
 <section class="sec light pattern-diamond" id="restaurant-section">
+  {deco(("chef","right:-30px;top:40px;--r:12deg"),("cleaver","left:-30px;bottom:30px;--r:-14deg"))}
   <div class="wrap about">
     <div class="about-media">
       <div class="frame f1 reveal-img"><img src="images/dining-fireplace.webp" alt="Cyrus dining room with fireplace" width="750" height="500" loading="lazy" data-speed="-0.04"></div>
@@ -242,13 +255,14 @@ def home():
 
 <!-- MENU -->
 <section class="sec light pattern-diamond" id="menu-section">
+  {deco(("steak","right:-40px;top:60px;--r:-10deg"),("fork","left:-10px;bottom:60px;--r:14deg"),("knife","right:6%;bottom:20px;--r:-24deg"))}
   <div class="wrap">{section_head("The Menu", "From the <em>kitchen</em>")}
     <div class="menu-grid">
       <div class="menu-media reveal"><div class="mm-frame">{tab_imgs}</div></div>
       <div class="menu-body">
         <div class="tabs reveal" role="tablist">{tab_btns}</div>
         <div class="panels">{tab_panels}</div>
-        <div class="menu-actions reveal"><a class="btn btn-dark" href="menu.html">View Full Menu {IC['arrow']}</a><small>Sides, additions, cocktails, beer &amp; wine</small></div>
+        <div class="menu-actions reveal"><a class="btn btn-dark" href="food.html">View Food Menu {IC['arrow']}</a><a class="btn btn-ghost-dark" href="drinks.html">Drinks Menu</a></div>
       </div>
     </div>
   </div>
@@ -256,6 +270,7 @@ def home():
 
 <!-- DRINKS -->
 <section class="sec dark pattern-plate drinks" id="drinks-section">
+  {deco(("bottle","left:-20px;top:70px;--r:-8deg"),("wine","right:-10px;top:140px;--r:10deg"),("martini","left:3%;bottom:30px;--r:6deg"),("beer","right:5%;bottom:20px;--r:-6deg"))}
   <div class="drinks-bg" data-speed="0.15" style="--bg:url(../images/bar.webp)"></div>
   <div class="wrap">{section_head("Drinks", "Raise a <em>glass</em>", light=True)}
     <div class="drinks-grid">
@@ -263,7 +278,7 @@ def home():
       <div class="dcol"><h3 class="col-h">Draft</h3><ul class="menu-list dark-list">{mini(draft)}</ul>
         <h3 class="col-h mt">Wine <small>Glass / Bottle</small></h3><ul class="menu-list dark-list">{mini(whites[:3] + reds[:3])}</ul></div>
     </div>
-    <div class="center reveal"><a class="btn" href="menu.html#cocktails">Full Drinks List {IC['arrow']}</a></div>
+    <div class="center reveal"><a class="btn" href="drinks.html">Full Drinks Menu {IC['arrow']}</a></div>
   </div>
 </section>
 
@@ -284,34 +299,39 @@ def home():
 """ + footer()
 
 
-# ───────────────────────── MENU ─────────────────────────
-def menu_page():
-    def block(cat, drink=False):
-        k, n, s, l = cat
+# ───────────────────────── MENU PAGES (food / drinks) ─────────────────────────
+def menu_pages(kind):
+    drink = kind == "drinks"
+    cats = DRINKS if drink else FOOD
+
+    def block(cat):
+        k, n, sub, l = cat
         ul = f'<ul class="menu-list{" dark-list" if drink else ""} cols">{items(l)}</ul>'
         return (f'<section class="mcat" id="{k}"><div class="mcat-head reveal"><h2>{n}</h2>'
-                f'{f"<span>{s}</span>" if s else ""}</div>{ul}</section>')
+                f'{f"<span>{sub}</span>" if sub else ""}</div>{ul}</section>')
 
-    chips = "".join(f'<a href="#{k}" data-spy="{k}">{n}</a>' for k, n, *_ in FOOD + DRINKS)
-    return head("Menu | Cyrus Steakhouse & Bar, Tulsa",
-                "The full Cyrus Steakhouse menu: firsts, soups & greens, steaks, entrées, sides, cocktails, beer and wine.",
-                "sub") + header("Menu") + page_hero("Menu", "Our <em>Menu</em>", "hangar-steak",
-                "Premium aged beef, local favorites &amp; family style sides") + f"""
+    switch = (f'<a class="sw{"" if drink else " on"}" href="food.html">{icon_svg("steak")}Food</a>'
+              f'<a class="sw{" on" if drink else ""}" href="drinks.html">{icon_svg("martini")}Drinks</a><span class="sep"></span>')
+    chips = switch + "".join(f'<a href="#{k}" data-spy="{k}">{n}</a>' for k, n, *_ in cats)
+    if drink:
+        title, desc = "Drinks Menu | Cyrus Steakhouse & Bar, Tulsa", "Cocktails, draft and bottled beer, and wine at Cyrus Steakhouse & Bar in Tulsa."
+        hero = page_hero("Drinks Menu", "Drinks <em>Menu</em>", "bar", "Classic cocktails, craft &amp; local beer, unique wines")
+        deco_html = deco(("bottle", "left:-20px;top:80px;--r:-8deg"), ("wine", "right:-10px;top:30%;--r:10deg"),
+                         ("martini", "left:2%;top:62%;--r:6deg"), ("beer", "right:3%;bottom:80px;--r:-6deg"))
+        body = (f'<section class="sec dark pattern-plate menu-page">{deco_html}<div class="wrap narrow">'
+                f'<div class="group-title on-dark reveal"><span>Drinks</span></div>{"".join(block(c) for c in cats)}</div></section>')
+    else:
+        title, desc = "Food Menu | Cyrus Steakhouse & Bar, Tulsa", "Firsts, soups & greens, steaks, entrées and sides at Cyrus Steakhouse & Bar in Tulsa."
+        hero = page_hero("Food Menu", "Food <em>Menu</em>", "hangar-steak", "Premium aged beef, local favorites &amp; family style sides")
+        deco_html = deco(("steak", "right:-40px;top:90px;--r:-10deg"), ("fork", "left:-10px;top:40%;--r:14deg"),
+                         ("chef", "right:2%;top:68%;--r:8deg"), ("knife", "left:3%;bottom:90px;--r:-24deg"))
+        body = (f'<section class="sec light pattern-diamond menu-page">{deco_html}<div class="wrap narrow">'
+                f'<div class="group-title reveal"><span>Food</span></div>{"".join(block(c) for c in cats)}'
+                f'<p class="note reveal">{NOTE}</p></div></section>')
+    return head(title, desc, "subpage") + header("Menu") + hero + f"""
 <div class="chipbar" id="chipbar"><div class="wrap"><div class="chips-scroll">{chips}</div></div></div>
 <main>
-<section class="sec light pattern-diamond menu-page">
-  <div class="wrap narrow">
-    <div class="group-title reveal"><span>Food</span></div>
-    {"".join(block(c) for c in FOOD)}
-    <p class="note reveal">{NOTE}</p>
-  </div>
-</section>
-<section class="sec dark pattern-plate menu-page">
-  <div class="wrap narrow">
-    <div class="group-title on-dark reveal"><span>Drinks</span></div>
-    {"".join(block(c, True) for c in DRINKS)}
-  </div>
-</section>
+{body}
 <section class="cta-strip"><div class="wrap"><h3>Hungry yet?</h3><a class="btn btn-dark" href="{OPENTABLE}" target="_blank" rel="noopener">Reserve a Table</a><span>or call <a href="{TEL}">{PHONE}</a></span></div></section>
 </main>
 """ + footer()
@@ -326,7 +346,7 @@ def gallery_page():
                  f'<span class="g-cap"><i>+</i>{escape(alt)}</span></a>')
     return head("Gallery | Cyrus Steakhouse & Bar, Tulsa",
                 "Photos of the dining room, bar, lounge, chef and the food at Cyrus Steakhouse & Bar in Tulsa.",
-                "sub") + header("Gallery") + page_hero("Gallery", "Our <em>Gallery</em>", "bar",
+                "subpage") + header("Gallery") + page_hero("Gallery", "Our <em>Gallery</em>", "bar",
                 "A look at the room, the plates &amp; the people") + f"""
 <main>
 <section class="sec light pattern-diamond">
@@ -349,7 +369,7 @@ def gallery_page():
 def contact_page():
     return head("Contact Us | Cyrus Steakhouse & Bar, Tulsa",
                 "Contact Cyrus Steakhouse & Bar, 3332 South 79th East Avenue, Tulsa, OK 74145. Call (918) 622-4000 Ext. 7143.",
-                "sub") + header("Contact Us") + page_hero("Contact Us", "Get in <em>Touch</em>", "lounge",
+                "subpage") + header("Contact Us") + page_hero("Contact Us", "Get in <em>Touch</em>", "lounge",
                 "We’d love to hear from you") + f"""
 <main>
 <section class="sec light pattern-diamond">
@@ -390,6 +410,7 @@ def write(name, html):
 
 if __name__ == "__main__":
     write("index.html", home())
-    write("menu.html", menu_page())
+    write("food.html", menu_pages("food"))
+    write("drinks.html", menu_pages("drinks"))
     write("gallery.html", gallery_page())
     write("contact.html", contact_page())
