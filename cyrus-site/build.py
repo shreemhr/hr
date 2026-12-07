@@ -6,8 +6,8 @@ from menu_data import FOOD, DRINKS, NOTE
 from icons import svg as icon_svg
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-PHONE = "(918) 622-4000 Ext. 7143"
-TEL = "tel:+19186224000,7143"
+PHONE = "(918) 622-4000"
+TEL = "tel:+19186224000"
 ADDR1 = "3332 South 79th East Avenue"
 ADDR2 = "Tulsa, OK, 74145"
 OPENTABLE = "https://www.opentable.com/rest_profile.aspx?rid=1014172&restref=1014172"
@@ -366,7 +366,7 @@ def gallery_page():
 # ───────────────────────── CONTACT ─────────────────────────
 def contact_page():
     return head("Contact Us | Cyrus Steakhouse & Bar, Tulsa",
-                "Contact Cyrus Steakhouse & Bar, 3332 South 79th East Avenue, Tulsa, OK 74145. Call (918) 622-4000 Ext. 7143.",
+                "Contact Cyrus Steakhouse & Bar, 3332 South 79th East Avenue, Tulsa, OK 74145. Call (918) 622-4000.",
                 "subpage") + header("Contact Us") + page_hero("Contact Us", "Get in <em>Touch</em>", "lounge",
                 "We’d love to hear from you") + f"""
 <main>

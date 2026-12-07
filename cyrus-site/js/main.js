@@ -180,7 +180,7 @@ const FORM_ENDPOINT = '';
         st.textContent = 'Thank you! Your message has been sent — we’ll be in touch soon.'; st.classList.add('ok'); form.reset();
         $$('.field', form).forEach(f => f.classList.remove('err'));
       } catch (err) {
-        st.textContent = 'Sorry, something went wrong. Please call us at (918) 622-4000 Ext. 7143.'; st.classList.add('bad');
+        st.textContent = 'Sorry, something went wrong. Please call us at (918) 622-4000.'; st.classList.add('bad');
       }
       btn.classList.remove('loading');
     });
