@@ -18,8 +18,8 @@ h2 em,h1 em{font-style:italic;font-weight:300;color:var(--gold-d)}
 .sr{position:absolute;left:-9999px}
 
 /* patterns */
-.pattern-plate{background-image:url(../images/pattern-dark.svg);background-size:300px}
-.pattern-diamond{background-image:url(../images/pattern-light.svg);background-size:300px}
+.pattern-plate{background-image:url(../images/pattern-dark.svg);background-size:420px}
+.pattern-diamond{background-image:url(../images/pattern-light.svg);background-size:420px}
 
 /* preloader + progress */
 .preloader{position:fixed;inset:0;z-index:999;background:var(--dark);display:grid;place-items:center;transition:opacity .6s .15s,visibility .6s .15s}
@@ -434,7 +434,7 @@ fieldset .field{margin-bottom:0}
 .menu-page .wrap{position:relative;z-index:1}
 .mcat-head h2{display:flex;align-items:center;gap:12px}
 @media (max-width:900px){
-  .pattern-plate,.pattern-diamond{background-size:220px}
+  .pattern-plate,.pattern-diamond{background-size:300px}
   .has-sub{text-align:center}
   .sub{position:static;opacity:1;visibility:visible;transform:none;min-width:0;background:transparent;border:0;box-shadow:none;padding:0 0 6px;margin:0}
   .has-sub:hover .sub,.has-sub:focus-within .sub{transform:none}

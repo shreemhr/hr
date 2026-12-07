@@ -105,7 +105,7 @@ def header(active):
 
 
 def footer():
-    return f"""<footer class="footer pattern-plate">
+    return f"""<footer class="footer">
   <div class="wrap foot-grid">
     <div class="foot-brand"><img src="images/logo.webp" alt="Cyrus Steakhouse Tulsa" width="170" height="88" loading="lazy">
       <p>Locally Sourced × Crafted with Love</p></div>
@@ -152,7 +152,7 @@ def section_head(eyebrow, title, light=False, center=True):
 
 def page_hero(eyebrow, title, img, sub=""):
     return f"""<section class="page-hero" style="--bg:url(../images/{img}.webp)">
-  <div class="ph-bg" data-speed="0.25"></div><div class="pattern-plate ph-pat"></div>
+  <div class="ph-bg" data-speed="0.25"></div>
   <div class="wrap ph-in"><span class="eyebrow">{eyebrow}</span><h1>{title}</h1>{f'<p>{sub}</p>' if sub else ''}
   <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><b>{eyebrow}</b></nav></div>
 </section>
@@ -201,7 +201,7 @@ def home():
 <main>
 <!-- HERO -->
 <section class="hero" id="home-section">
-  <div class="hero-bg"></div><div class="hero-shade"></div><div class="pattern-plate hero-pat"></div>
+  <div class="hero-bg"></div><div class="hero-shade"></div>
   <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span><span class="ember e4"></span><span class="ember e5"></span>
   <div class="wrap hero-in">
     <img class="hero-logo" src="images/logo.webp" alt="Cyrus Steakhouse Tulsa" width="260" height="134" fetchpriority="high">
@@ -217,8 +217,7 @@ def home():
 
 <!-- RESTAURANT -->
 <section class="sec light pattern-diamond" id="restaurant-section">
-  {deco(("chef","right:-30px;top:40px;--r:12deg"),("cleaver","left:-30px;bottom:30px;--r:-14deg"))}
-  <div class="wrap about">
+    <div class="wrap about">
     <div class="about-media">
       <div class="frame f1 reveal-img"><img src="images/dining-fireplace.webp" alt="Cyrus dining room with fireplace" width="750" height="500" loading="lazy" data-speed="-0.04"></div>
       <div class="frame f2 reveal-img" data-delay="200"><img src="images/farm-chicken.webp" alt="Farm chicken with mushrooms and warm potato salad" width="750" height="1125" loading="lazy"></div>
@@ -254,8 +253,8 @@ def home():
 </section>
 
 <!-- MENU -->
-<section class="sec light pattern-diamond" id="menu-section">
-  {deco(("steak","right:-40px;top:60px;--r:-10deg"),("fork","left:-10px;bottom:60px;--r:14deg"),("knife","right:6%;bottom:20px;--r:-24deg"))}
+<section class="sec light" id="menu-section">
+  {deco(("steak","right:-40px;top:60px;--r:-10deg"),("fork","left:-10px;bottom:60px;--r:14deg"))}
   <div class="wrap">{section_head("The Menu", "From the <em>kitchen</em>")}
     <div class="menu-grid">
       <div class="menu-media reveal"><div class="mm-frame">{tab_imgs}</div></div>
@@ -270,7 +269,6 @@ def home():
 
 <!-- DRINKS -->
 <section class="sec dark pattern-plate drinks" id="drinks-section">
-  {deco(("bottle","left:-20px;top:70px;--r:-8deg"),("wine","right:-10px;top:140px;--r:10deg"),("martini","left:3%;bottom:30px;--r:6deg"),("beer","right:5%;bottom:20px;--r:-6deg"))}
   <div class="drinks-bg" data-speed="0.15" style="--bg:url(../images/bar.webp)"></div>
   <div class="wrap">{section_head("Drinks", "Raise a <em>glass</em>", light=True)}
     <div class="drinks-grid">
@@ -317,15 +315,15 @@ def menu_pages(kind):
         title, desc = "Drinks Menu | Cyrus Steakhouse & Bar, Tulsa", "Cocktails, draft and bottled beer, and wine at Cyrus Steakhouse & Bar in Tulsa."
         hero = page_hero("Drinks Menu", "Drinks <em>Menu</em>", "bar", "Classic cocktails, craft &amp; local beer, unique wines")
         deco_html = deco(("bottle", "left:-20px;top:80px;--r:-8deg"), ("wine", "right:-10px;top:30%;--r:10deg"),
-                         ("martini", "left:2%;top:62%;--r:6deg"), ("beer", "right:3%;bottom:80px;--r:-6deg"))
-        body = (f'<section class="sec dark pattern-plate menu-page">{deco_html}<div class="wrap narrow">'
+                         )
+        body = (f'<section class="sec dark menu-page">{deco_html}<div class="wrap narrow">'
                 f'<div class="group-title on-dark reveal"><span>Drinks</span></div>{"".join(block(c) for c in cats)}</div></section>')
     else:
         title, desc = "Food Menu | Cyrus Steakhouse & Bar, Tulsa", "Firsts, soups & greens, steaks, entrées and sides at Cyrus Steakhouse & Bar in Tulsa."
         hero = page_hero("Food Menu", "Food <em>Menu</em>", "hangar-steak", "Premium aged beef, local favorites &amp; family style sides")
         deco_html = deco(("steak", "right:-40px;top:90px;--r:-10deg"), ("fork", "left:-10px;top:40%;--r:14deg"),
-                         ("chef", "right:2%;top:68%;--r:8deg"), ("knife", "left:3%;bottom:90px;--r:-24deg"))
-        body = (f'<section class="sec light pattern-diamond menu-page">{deco_html}<div class="wrap narrow">'
+                         )
+        body = (f'<section class="sec light menu-page">{deco_html}<div class="wrap narrow">'
                 f'<div class="group-title reveal"><span>Food</span></div>{"".join(block(c) for c in cats)}'
                 f'<p class="note reveal">{NOTE}</p></div></section>')
     return head(title, desc, "subpage") + header("Menu") + hero + f"""
@@ -349,7 +347,7 @@ def gallery_page():
                 "subpage") + header("Gallery") + page_hero("Gallery", "Our <em>Gallery</em>", "bar",
                 "A look at the room, the plates &amp; the people") + f"""
 <main>
-<section class="sec light pattern-diamond">
+<section class="sec light">
   <div class="wrap">
     <div class="filters reveal" role="tablist"><button class="fbtn is-active" data-f="all">All</button><button class="fbtn" data-f="interiors">Interiors</button><button class="fbtn" data-f="food">Food</button><button class="fbtn" data-f="team">Chef</button></div>
     <div class="masonry" id="masonry">{figs}</div>
@@ -372,7 +370,7 @@ def contact_page():
                 "subpage") + header("Contact Us") + page_hero("Contact Us", "Get in <em>Touch</em>", "lounge",
                 "We’d love to hear from you") + f"""
 <main>
-<section class="sec light pattern-diamond">
+<section class="sec light">
   <div class="wrap contact-grid">
     <div class="contact-info">
       <div class="sec-head reveal"><span class="eyebrow">Our Location</span><h2>Come <em>visit</em> us</h2><span class="orn"><i></i></span></div>
