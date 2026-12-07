@@ -345,7 +345,7 @@ fieldset .field{margin-bottom:0}
 .btn.loading span::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;border:2px solid var(--ink);border-top-color:transparent;border-radius:50%;animation:rot .7s linear infinite;vertical-align:-2px}
 .form-status{margin:16px 0 0;font-weight:500;text-align:center}
 .form-status.ok{color:#1d7a46}.form-status.bad{color:#c0392b}
-.map-sec{line-height:0;border-top:4px solid var(--gold);background:var(--dark)}
+.map-sec{position:relative;line-height:0;border-top:4px solid var(--gold);background:var(--dark)}
 .map-sec iframe{width:100%;height:460px;border:0;filter:grayscale(.4) contrast(1.05)}
 
 /* responsive */
@@ -393,3 +393,6 @@ fieldset .field{margin-bottom:0}
   .reveal{opacity:1;transform:none}.reveal-img img{clip-path:none;transform:none}
   html{scroll-behavior:auto}
 }
+
+.map-link{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);line-height:1.75}
+.map-link:hover{transform:translateX(-50%) translateY(-3px)}

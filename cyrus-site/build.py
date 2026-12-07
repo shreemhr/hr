@@ -377,7 +377,7 @@ def contact_page():
     </div>
   </div>
 </section>
-<section class="map-sec"><iframe title="Map to Cyrus Steakhouse &amp; Bar" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></section>
+<section class="map-sec"><iframe title="Map to Cyrus Steakhouse &amp; Bar" src="{MAP}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="btn map-link" href="https://www.google.com/maps?q=3332+South+79th+East+Avenue+Tulsa,+OK,+74145" target="_blank" rel="noopener">Open in Google Maps</a></section>
 </main>
 """ + footer()
 
